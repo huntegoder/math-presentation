@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#131c28">
+<title>math presentation · სტერეომეტრია</title>
+<style>
+:root{color-scheme:light;--paper:#f6f2e7;--ink:#17332e;--muted:#4e655d;--rule:#c7cdbd;--accent:#b84822;--night:#10342f;--sage:#c5e8b5;--serif:Georgia,"Sylfaen","DejaVu Serif",serif;font-family:system-ui,"DejaVu Sans",sans-serif;background:var(--paper);color:var(--ink)}
+*{box-sizing:border-box}body{margin:0}button,a{font:inherit;color:inherit}button{border:1px solid var(--rule);background:transparent;border-radius:6px;padding:.67em 1.05em;cursor:pointer;font-weight:600}button:hover,.choice:hover{background:#e5e8d9}button:focus-visible,a:focus-visible,svg:focus-visible{outline:3px solid #c37142;outline-offset:3px}button.primary{background:var(--ink);color:#fffdf4;border-color:var(--ink)}button.primary:hover{background:#28564a}
+.wrap{width:min(1450px,93%);margin:auto}header,.controls,.decktop,.choice>span,.board-tools,.stepnav,.brand{display:flex;align-items:center}header,.controls,.choice>span{justify-content:space-between}header{height:clamp(55px,7.5vh,80px);border-bottom:1px solid var(--rule)}.brand{gap:.65em;text-decoration:none;font-weight:700}.brand svg{width:31px}.brand svg path{stroke:var(--accent)}header button{padding:.45em .8em;font-size:.9rem}
+.home,.deck{padding:clamp(18px,3vh,38px) 0}.hero,.layout{display:grid;gap:clamp(20px,4vw,70px);align-items:center}.hero{grid-template-columns:.9fr 1.18fr}.hero h1,.decktop h1,.copy h2,.thanks h1{font-family:var(--serif);letter-spacing:-.045em;line-height:1.19}.hero h1{font-size:clamp(2.2rem,4.8vw,5.2rem);margin:.3em 0 .5em}.kicker,.eyebrow,.participants>p,.choice small{font-size:.88rem;font-weight:700;color:var(--accent)}.kicker:before,.eyebrow:before{content:'';display:inline-block;width:24px;height:2px;background:currentColor;vertical-align:middle;margin-right:10px}.participants ul{margin:0;padding:0;list-style:none;line-height:1.65;font-size:clamp(1rem,1.4vw,1.4rem)}.participants p{margin:0 0 6px;color:var(--muted)}.participants{margin:0 0 1.8rem}
+.art,.board{position:relative;overflow:hidden;border:1px solid #2f544b;border-radius:12px;background-color:var(--night);background-image:radial-gradient(ellipse at 46% 42%,#24544988,transparent 69%),linear-gradient(#c5e8b50a 1px,transparent 1px),linear-gradient(90deg,#c5e8b50a 1px,transparent 1px);background-size:auto,28px 28px,28px 28px;color:#eff9ed;isolation:isolate;user-select:none;-webkit-user-select:none}.art{height:clamp(330px,54vh,610px)}.board{height:clamp(335px,57vh,690px)}.art:before,.board:before{content:'';position:absolute;inset:10px;border:1px solid #c5e8b521;border-radius:5px;pointer-events:none}.art svg,.board svg{width:100%;height:100%;display:block;touch-action:none;cursor:grab}.art svg:active,.board svg:active{cursor:grabbing}svg text{font-family:Georgia,serif;font-style:italic;paint-order:stroke;stroke:#13392f;stroke-width:4px;stroke-linejoin:round;pointer-events:none}.art-label{position:absolute;left:18px;top:13px;font-size:.8rem;color:#cee0cf;pointer-events:none}.board-tools{gap:4px;position:absolute;bottom:15px;right:15px}.board-tools button{color:#f3f5ed;background:#14352fee;border:1px solid #547164;padding:3px 9px;font-size:1.05rem;min-height:34px}.board-tools button:hover{background:#346051}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2.2vw,42px);margin-top:clamp(25px,4vh,50px)}.choice{border-top:2px solid var(--ink);text-decoration:none;padding:12px 5px 16px;transition:background .2s}.choice>span{margin-bottom:8px}.choice b{font:italic 1.6rem Georgia;color:var(--accent)}.choice strong{font-size:clamp(1rem,1.5vw,1.55rem)}
+.decktop{margin-bottom:clamp(12px,2vh,30px)}.decktop h1{font-size:clamp(1.6rem,3vw,3.25rem);margin:.16em 0 0}.layout{grid-template-columns:1.16fr 1fr}.copy{min-width:0}.copy h2{font-size:clamp(1.35rem,2.25vw,2.6rem);margin:.38em 0 .65em}.copy p{font-size:clamp(1rem,1.38vw,1.5rem);line-height:1.52;margin:.65em 0;text-wrap:pretty}.copy .formula{background:#e7ecdb;border-left:3px solid #5d8055;padding:.65em .85em;font-weight:650}.controls{gap:12px;margin-top:clamp(13px,2.7vh,35px);padding-top:14px;border-top:1px solid var(--rule)}.keyhint{color:var(--muted);font-size:.85rem}.stepnav{gap:4px}.stepnav button{border:0;padding:8px 0;width:24px}.stepnav button:after{content:'';display:block;background:var(--rule);height:4px}.stepnav button.past:after{background:#7d9876}.stepnav button[aria-current=true]:after{background:var(--accent)}
+.thanks{min-height:80vh;display:grid;place-content:center;justify-items:center;text-align:center;gap:20px}.thanks svg{width:120px;background:var(--night);padding:12px;border-radius:10px}.thanks h1{margin:0;font-size:clamp(2.2rem,6vw,7rem)}.thanks h1 span{display:block;color:#587853}.thanks nav{display:flex;gap:10px}.meter{height:3px;background:#d8ddce}.meter i{display:block;height:100%;background:var(--accent);transform-origin:left;transition:transform .48s cubic-bezier(.22,1,.36,1)}[hidden]{display:none!important}
+@media(max-width:800px){.hero,.layout{grid-template-columns:1fr;gap:18px}.home .art{height:300px}.choices{gap:8px;grid-template-columns:1fr}.choice{padding:9px 0;display:flex;gap:14px;align-items:baseline}.choice>span{gap:8px}.choice b{display:none}.board{height:clamp(240px,38vh,380px)}.hero h1{font-size:clamp(2.3rem,7vw,4rem)}.controls{flex-wrap:wrap}.keyhint{display:none}.stepnav button{width:18px}.decktop h1{font-size:1.55rem}.board-tools{bottom:10px;right:10px}.participants{margin-bottom:1rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head><body><div class="wrap"><header><a class="brand" href="#home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 31 18 3 36 29 21 36 4 31 18 3 21 36 36 29 4 31" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>სტერეომეტრია</a><button id="fullscreen" type="button">სრული ეკრანი</button></header><div class="meter" aria-hidden="true"><i id="progress"></i></div>
+<main><section class="home" id="home"><div class="hero"><div><p class="kicker">მათემატიკის პრეზენტაცია</p><h1>სტერეომეტრია</h1>
+<div class="participants">
+  <p id="participantsLabel">მონაწილეები</p>
+  <ul aria-labelledby="participantsLabel">
+    <li>ალექსანდრე ფეიქრიშვილი</li>
+    <li>ნიკოლოზ სანიკიძე</li>
+    <li>მათე მშვიდობაძე</li>
+  </ul>
+</div><button class="primary" id="start">პრეზენტაციის დაწყება</button></div><div class="art"><svg id="coverFig" viewBox="0 0 600 440" aria-label="ტეტრაედრი, წიბოების შუა წერტილები და მათზე გამავალი სფერო" role="img"></svg><span class="art-label">გადაათრიეთ მოდელის დასატრიალებლად</span>
+<div class="board-tools">
+  <button type="button" data-zoom="minus" aria-label="დაპატარავება" title="დაპატარავება">−</button>
+  <button type="button" data-zoom="plus" aria-label="გადიდება" title="გადიდება">+</button>
+  <button type="button" data-zoom="reset" aria-label="საწყისი ხედი" title="საწყისი ხედი">↺</button>
+</div></div></div><nav class="choices" id="choices" aria-label="ამოცანები"></nav></section>
+<section id="deck" class="deck" hidden><div class="decktop"><div><span id="which" class="eyebrow"></span><h1 id="title"></h1></div></div><div class="layout"><div class="board"><svg id="figure" viewBox="0 0 600 440" role="img" tabindex="0" aria-label="სივრცული ნახაზი; გადასატრიალებლად გადაათრიეთ ან გამოიყენეთ ისრები ნახაზზე ფოკუსის დროს"></svg><div class="board-tools"><button type="button" id="replay" title="აგების გამეორება" aria-label="აგების გამეორება">↻</button><button id="minus" type="button" data-zoom="minus" aria-label="დაპატარავება" title="დაპატარავება">−</button><button id="plus" type="button" data-zoom="plus" aria-label="გადიდება" title="გადიდება">+</button><button id="reset" type="button" data-zoom="reset" aria-label="საწყისი ხედი" title="საწყისი ხედი">↺</button></div></div><article class="copy" aria-live="polite" id="copy"></article></div><nav class="controls" aria-label="პრეზენტაციის მართვა"><button id="back">უკან</button><div id="steps" class="stepnav"></div><span class="keyhint">კლავიატურა · ← →</span><button id="next" class="primary"></button></nav></section>
+<section id="thanks" class="thanks" aria-labelledby="thanksTitle" hidden>
+<svg viewBox="0 0 112 76" fill="none" aria-hidden="true"><path d="M8 58 49 7 104 54 55 69 8 58 104 54 M49 7 55 69" stroke="#91d7ff" stroke-width="1.5"/><circle cx="49" cy="7" r="4" fill="#cfed8b"/><circle cx="55" cy="69" r="3" fill="#cfed8b"/></svg>
+<h1 id="thanksTitle">მადლობა <span>ყურადღებისთვის</span></h1>
+<nav aria-label="დასასრულის ნავიგაცია"><button id="thanksBack">უკან</button><button id="homeBtn">თავიდან დაწყება</button></nav></section></main></div>
+<script>
+'use strict';
+const tasks = [
+ {title:'ტეტრაედრის ექვსი შუა წერტილი',symbol:'Ω',pages:[
+ ['ამოცანის პირობა','არაგადაგვარებულ ABCD ტეტრაედრში AB ⟂ CD და AC ⟂ BD.','E, F, G, J, K და L შესაბამისად AB, AC, AD, BC, BD და CD წიბოების შუა წერტილებია.','დაამტკიცეთ, რომ ექვსივე შუა წერტილი ერთ სფეროზე მდებარეობს.'],
+ ['მესამე წყვილიც მართობულია','A-დან გამომავალ ვექტორებს ვუწოდოთ a = AB, b = AC და c = AD. მაშინ CD = c − b და BD = c − a.','მართობული ვექტორების სკალარული ნამრავლი ნულია. ამიტომ a · (c − b) = 0 და b · (c − a) = 0.<br>ამიტომ a · c = a · b = b · c.','BC = b − a, ამიტომ c · (b − a) = 0. მივიღეთ AD ⟂ BC.'],
+ ['ორი მართკუთხედი','EF ∥ KL ∥ BC და FL ∥ EK ∥ AD, რადგან ეს მონაკვეთები სამკუთხედების შუახაზებია. EFLK პარალელოგრამია, ხოლო BC ⟂ AD ერთ მართ კუთხეს გვაძლევს.','ამიტომ EFLK მართკუთხედია. მეორე ოთხკუთხედში EG ∥ JL ∥ BD და GL ∥ EJ ∥ AC. რადგან BD ⟂ AC, EGLJ-ც მართკუთხედია.','ორ მართკუთხედს საერთო დიაგონალი EL აქვს.'],
+ ['სფეროს ცენტრი','აღვნიშნოთ EL-ის შუა წერტილი O-თი. მართკუთხედში დიაგონალები ტოლია და ერთმანეთს შუაზე ჰყოფს.','EFLK-ში O თანაბრადაა დაშორებული E, F, L და K წერტილებიდან. EGLJ-ში იმავე მანძილზეა G და J წერტილებიც.','ექვსივე შუა წერტილი O-დან EL/2 მანძილზეა. ეს სწორედ ერთი სფეროს პირობაა.']
+ ]},
+ {title:'ექვსი სიბრტყის საიდუმლო',symbol:'T',pages:[
+ ['ამოცანის პირობა','ავიღოთ ნებისმიერი არაგადაგვარებული ABCD ტეტრაედრი. თითოეული წიბოსთვის გავავლოთ მისი მართობული სიბრტყე, რომელიც მოპირდაპირე წიბოს შუა წერტილზე გადის.','მაგალითად, AB წიბოსთვის სიბრტყე CD-ის შუა წერტილ N-ზე გადის და AB-ს მართობულია.','დაამტკიცეთ, რომ ექვსივე სიბრტყე ერთ წერტილზე გადის.'],
+ ['მოპირდაპირე წიბოების შუა წერტილები','M და N იყოს AB-ისა და CD-ის შუა წერტილები, U და V კი — AC-ისა და BD-ის. შუახაზის თვისებით MU ∥ NV ∥ BC და UN ∥ MV ∥ AD.','ამიტომ MUNV პარალელოგრამია. მისი დიაგონალები MN და UV ერთმანეთს შუაზე ჰყოფს G წერტილში. თუ W და X წიბოების AD და BC შუა წერტილებია, MWNX-იც პარალელოგრამია. მისი დიაგონალები MN და WX იმავე G-ში იყოფა შუაზე.','მოპირდაპირე წიბოების შუა წერტილების შემაერთებელ სამივე მონაკვეთს საერთო შუა წერტილი G აქვს.'],
+ ['აღწერილი სფეროს ცენტრი','ტეტრაედრის გარშემო აღწერილი სფეროს ცენტრი O ოთხივე წვეროდან თანაბრადაა დაშორებული.','რადგან OA = OB, წერტილი O მდებარეობს AB-ის შუამართობ სიბრტყეში. ეს სიბრტყე AB-ის შუა წერტილ M-ზე გადის და AB-ს მართობულია.','O ექვსივე წიბოს შუამართობ სიბრტყეში მდებარეობს.'],
+ ['ცენტრალური სიმეტრია','ავსახოთ O წერტილი G-ს მიმართ. მიღებულ წერტილს T ვუწოდოთ. იმავე სიმეტრიით M გადადის N-ში, რადგან G მონაკვეთის MN შუა წერტილია.','ამიტომ M-ზე გამავალი AB-ის მართობული სიბრტყე გადადის N-ზე გამავალ AB-ის მართობულ სიბრტყეში. O-ს ანარეკლი T ამ ახალ სიბრტყეშია.','იგივე მსჯელობა თითოეულ წიბოზე ვრცელდება. ამრიგად, T ექვსივე სიბრტყის საერთო წერტილია.']
+ ]},
+ {title:'ორი სამკუთხედის საიდუმლო',symbol:'ℓ',pages:[
+ ['ამოცანის პირობა','ABC და A₁B₁C₁ სხვადასხვა სიბრტყეში მდებარეობს. AA₁, BB₁ და CC₁ წრფეები ერთ O წერტილში იკვეთება. შესაბამისი გვერდების შემცველი წრფეები არც პარალელურია და არც ემთხვევა ერთმანეთს.','ავიღოთ სამი განსხვავებული წერტილი X = AB ∩ A₁B₁, Y = BC ∩ B₁C₁ და Z = CA ∩ C₁A₁. გადაკვეთა შესაძლოა გვერდის გაგრძელებაზე იყოს.','დაამტკიცეთ, რომ X, Y და Z ერთ წრფეზე მდებარეობს.'],
+ ['სად იკვეთება გვერდები?','O-ში გადაკვეთილი წრფეები AA₁ და BB₁ ერთ სიბრტყეს განსაზღვრავს. მასში ოთხივე წერტილი A, A₁, B და B₁ მდებარეობს.','ამიტომ წრფეები AB და A₁B₁ თანასიბრტყელია. ისინი პირობით არაპარალელურია და იკვეთება X-ში.','იგივე მსჯელობით არსებობს Y და Z წერტილებიც.'],
+ ['ორი საერთო წერტილი','ABC-ის სიბრტყე აღვნიშნოთ α-თი, ხოლო A₁B₁C₁-ის სიბრტყე — β-თი.','X ეკუთვნის AB-საც და A₁B₁-საც, ამიტომ X ორივე სიბრტყეშია. ასევე Y ეკუთვნის BC-საც და B₁C₁-საც.','X და Y ორი განსხვავებული საერთო წერტილია.'],
+ ['ორი სიბრტყის გადაკვეთა','α და β სხვადასხვა სიბრტყეა და ორივე შეიცავს X-სა და Y-ს. ორი განსხვავებული სიბრტყის გადაკვეთა წრფეა.','X და Y განსხვავებულია, ამიტომ მათზე ერთადერთი წრფე გადის.','α ∩ β = XY.'],
+ ['მესამე წერტილი','Z მდებარეობს CA-ზე, ამიტომ ის α სიბრტყეს ეკუთვნის. ამავე დროს Z მდებარეობს C₁A₁-ზეც, ამიტომ β სიბრტყესაც ეკუთვნის.','სიბრტყეების საერთო წერტილები XY წრფეზეა. მაშასადამე, Z-ც ამ წრფეზეა.','X, Y და Z ერთ წრფეზე მდებარეობს.']
+ ]}
+];
+const $=id=>document.getElementById(id);
+const add=(a,b)=>a.map((x,i)=>x+b[i]), sub=(a,b)=>a.map((x,i)=>x-b[i]);
+const mul=(a,t)=>a.map(x=>x*t), mix=(a,b,t)=>add(mul(a,1-t),mul(b,t));
+const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0), unit=a=>mul(a,1/Math.hypot(...a));
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const edges=['AB','AC','AD','BC','BD','CD'], opposite=[5,4,3,2,1,0];
+const lime='#f7d47c',blue='#83dcd2',rose='#ffac91',white='#f7f2df',gray='#9ebdb4',purple='#c4aef1';
+const tetra1={A:[.5,0,0],B:[-.5,1,0],C:[-.5,-.5,1],D:[-.5,-.5,-.75]};
+const tetra2={A:[.6,0,.8],B:[-.7,-.5,.1],C:[.65,-.65,-.4],D:[-.4,.7,-.5]};
+function bisect(v,names){edges.forEach(([a,b],i)=>{v[names[i]]=mix(v[a],v[b],.5)})}
+bisect(tetra1,'EFGJKL');tetra1.O=mix(tetra1.E,tetra1.L,.5);
+bisect(tetra2,'MUWXVN');tetra2.G=mix(tetra2.M,tetra2.N,.5);
+function circumcenter(v){
+ const [a,b,c]=['B','C','D'].map(k=>sub(v[k],v.A));
+ const det=dot(a,cross(b,c));
+ return add(v.A,mul(add(add(mul(cross(b,c),dot(a,a)),mul(cross(c,a),dot(b,b))),mul(cross(a,b),dot(c,c))),.5/det));
+}
+tetra2.O=circumcenter(tetra2);tetra2.T=sub(mul(tetra2.G,2),tetra2.O);
+const tri={O:[0,0,-.8],A:[.8,-.5,.4],B:[-.8,-.5,.4],C:[.05,.8,.4]};
+tri.A1=mix(tri.O,tri.A,.25);tri.B1=mix(tri.O,tri.B,1.8);tri.C1=mix(tri.O,tri.C,.7);
+tri.X=mix(tri.A,tri.B,27/31);tri.Y=mix(tri.B,tri.C,28/55);tri.Z=mix(tri.A,tri.C,7/6);
+const models=[tetra1,tetra2,tri];
+let task=0,step=0,screen='home',yaw,pitch,zoom;
+const defaultAngles=[[-.73,.43],[-.52,.35],[-.67,.61]];
+function resetView(){[yaw,pitch]=defaultAngles[screen==='home'?0:task];zoom=1}
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let frame = 0;
+let phase = 1;
+function ease(t) { return t * t * (3 - 2 * t); }
+function portion(start, end) { return ease(Math.min(1, Math.max(0, (phase - start)/(end - start)))); }
+function animateConstruction(turn = 0) {
+ cancelAnimationFrame(frame);
+ if (screen === 'thanks' || reducedMotion.matches) { phase = 1; draw(); return; }
+ const finalYaw = yaw;
+ const start = performance.now();
+ const duration = screen === 'home' ? 1500 : 1150;
+ function tick(now) {
+  phase = Math.min(1, Math.max(0,(now - start)/duration));
+  yaw = finalYaw - turn * (1 - ease(phase));
+  draw();
+  if (phase < 1) frame = requestAnimationFrame(tick);
+ }
+ tick(start);
+}
+function draw(){
+ const cover=screen==='home'; if(screen==='thanks')return;
+ const index=cover?0:task,v=models[index],svg=$(cover?'coverFig':'figure');
+ const center=[[-.18,0,.12],[0,-.05,0],[-.30,-.1,.25]][index],scale=[165,159,132][index]*zoom;
+ const project=p=>{
+  const [x,y,z]=sub(p,center),X=x*Math.cos(yaw)-y*Math.sin(yaw),Y=x*Math.sin(yaw)+y*Math.cos(yaw);
+  return [300+X*scale,215-(z*Math.cos(pitch)-Y*Math.sin(pitch))*scale];
+ };
+ let out='',labels=new Map();
+ const pt=p=>project(p).map(x=>x.toFixed(2)).join(',');
+ function path(ps,color,width=2,dashed=false){out+='<polyline points="'+ps.map(pt).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round"'+(dashed?' stroke-dasharray="6 6"':'')+'/>'}
+ function line(a,b,color,width=2,dashed=false){path([v[a],v[b]],color,width,dashed)}
+ function poly(ps,color,alpha=.12){out+='<polygon points="'+ps.map(pt).join(' ')+'" fill="'+color+'" fill-opacity="'+alpha+'" stroke="'+color+'" stroke-opacity=".68" stroke-width="1.4"/>'}
+ function trace(a,b,col,t=portion(0,.8),width=3) { path([v[a],mix(v[a],v[b],t)],col,width); }
+ function tag(k,col=white){labels.set(k,col)}
+ function sphere(c,r,color){
+  const [cx,cy]=project(c);out+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r*scale+'" fill="'+color+'" fill-opacity=".045" stroke="'+color+'" stroke-opacity=".65" stroke-width="1.6"/>';
+  [[0,1],[1,2],[0,2]].forEach(([i,j])=>{let ps=[];for(let n=0;n<=90;n++){let p=c.slice(),t=n*2*Math.PI/90;p[i]+=r*Math.cos(t);p[j]+=r*Math.sin(t);ps.push(p)}path(ps,color+'77',1.2,true)});
+ }
+ function plane(normal,c,color,d=.65){
+  const u=unit(cross(normal,Math.abs(unit(normal)[2])<.85?[0,0,1]:[0,1,0])),w=unit(cross(normal,u));
+  poly([[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>add(c,add(mul(u,d*a),mul(w,d*b)))),color,.11);
+ }
+ if(index<2){
+  if((cover||step===3)&&index===0) {
+   const radius=Math.hypot(...sub(v.E,v.O));
+   const reveal=portion(.05,.85);
+   out+='<g opacity="'+reveal+'">';
+   sphere(v.O,radius,lime);
+   for (const lat of [-.85,-.45,0,.45,.85]) {
+    const ring=Array.from({length:81},(_,i)=>{
+     const lng=i*Math.PI/40;
+     return add(v.O,mul([Math.cos(lat)*Math.cos(lng),Math.cos(lat)*Math.sin(lng),Math.sin(lat)],radius));
+    });
+    path(ring,'#f7d47c42',1);
+   }
+   out+='</g>';
+  }
+  if(index===1&&step===2)sphere(v.O,Math.hypot(...sub(v.A,v.O)),blue);
+  if(index===1){
+   if(step===0)plane(sub(v.B,v.A),v.N,lime);
+   if(step===2)plane(sub(v.B,v.A),v.M,blue);
+   if(step===3) {
+    const t=portion(.05,.68);
+    plane(sub(v.B,v.A),mix(v.M,v.N,t),blue,.62);
+    const moving=project(mix(v.O,v.T,t));
+    out+='<circle cx="'+moving[0]+'" cy="'+moving[1]+'" r="6" fill="'+lime+'"/>';
+    edges.slice(1).forEach(([a,b],i)=>{
+     out+='<g opacity="'+portion(.48+i*.055,.76+i*.055)+'">';
+     plane(sub(v[b],v[a]),v.T,[lime,rose,purple,'#7cdbc2','#eecb81'][i],.62);out+='</g>';
+    });
+   }
+  }
+  const depth=p=>(p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw))*Math.cos(pitch)+p[2]*Math.sin(pitch);
+  ['ABC','ABD','ACD','BCD'].map(face=>[...face].map(k=>v[k]))
+   .sort((a,b)=>a.reduce((n,p)=>n+depth(p),0)-b.reduce((n,p)=>n+depth(p),0))
+   .forEach((face,i)=>poly(face,blue,.018+i*.018));
+  edges.forEach(([a,b])=>line(a,b,gray,1.7));
+  Array.from('ABCD').forEach(k=>tag(k));
+  if(index===0){
+   if(step===0&&!cover){['AB','CD'].forEach(([a,b])=>line(a,b,blue,3));['AC','BD'].forEach(([a,b])=>line(a,b,rose,3))}
+   if(step===1&&!cover){trace('A','D',lime,portion(0,.5));trace('B','C',lime,portion(.38,.95))}
+   if(cover||step>=2){['EFLK','EGLJ'].forEach((rect,i)=>{
+    const col=i?blue:lime;
+    const t=(step===2&&!cover)?portion(i*.32,i*.32+.55):1;
+    out+='<g opacity="'+t+'">';poly([...rect].map(k=>v[k]),col,.13);out+='</g>';
+    for(let j=0;j<4;j++)trace(rect[j],rect[(j+1)%4],col,Math.min(1,Math.max(0,4*t-j)),2.2);
+   });trace('E','L',white,cover?1:portion(.64,1),2.5)}
+   if(cover||step===3){line('F','K',blue,1.6,true);line('G','J',blue,1.6,true);tag('O',rose)}
+   for(const k of 'EFGJKL')tag(k,lime);
+  }else{
+   if(step===0)tag('N',lime);
+   if(step===1){poly([v.M,v.U,v.N,v.V],blue,.12);['MN','UV','WX'].forEach(([a,b])=>{line(a,b,lime,2.4,true);tag(a);tag(b)});tag('G',rose)}
+   if(step===2){tag('M');tag('O',blue);line('O','A',blue,2,true);line('O','B',blue,2,true)}
+   if(step===3){line('M','N',white,1.8,true);trace('O','T',rose,portion(.05,.68));['M','N','G','O'].forEach(k=>tag(k));tag('T',lime)}
+  }
+ }else{
+  if(step===1)poly([v.O,v.A,v.B1],purple,.15);
+  if(step>=2){
+   for(const [a,b,c,color] of [['A','B','C',blue],['A1','B1','C1',rose]]){
+    const centroid=mul(add(add(v[a],v[b]),v[c]),1/3);
+    poly([a,b,c].map(k=>mix(centroid,v[k],1.4)),color,.08);
+   }
+  }
+  [['A','B','C',blue],['A1','B1','C1',rose]].forEach(([a,b,c,col])=>{poly([v[a],v[b],v[c]],col,.13);path([v[a],v[b],v[c],v[a]],col,2.7)});
+  ['A','B1','C'].forEach(k=>line('O',k,gray,1.6,true));
+  for(const k of ['A','B','C','A1','B1','C1','O'])tag(k);
+  if(step>=1){tag('X',lime);if(step===1){line('A','B',blue,3);line('A1','B1',rose,3)}}
+  if(step>=2)tag('Y',lime);
+  if(step>=3){path([mix(v.X,v.Z,-.18),mix(v.X,v.Z,-.18+1.33*(step===3?portion(.08,.9):1))],lime,3)}
+  if(step===4){trace('C','Z',blue,portion(0,.55));trace('C1','Z',rose,portion(.25,.8));if(phase>.65)tag('Z',lime)}
+ }
+ const dots=Array.from(labels,([k,col])=>({k,col,p:project(v[k])})),placed=[];
+ dots.forEach(({k,col,p:[x,y]})=>{out+='<circle cx="'+x+'" cy="'+y+'" r="'+(col===white?3.3:4.1)+'" fill="'+col+'" stroke="#152230" stroke-width="1.2"/>'});
+ dots.forEach(({k,col,p:[x,y]})=>{
+  let best,score=Infinity;
+  for(const [dx,dy] of [[8,-9],[-20,-9],[9,20],[-22,20],[14,5],[-25,5],[3,-19],[3,28]]){
+   const a=x+dx,b=y+dy;
+   let cost=placed.filter(([u,w])=>Math.abs(u-a)<20&&Math.abs(w-b)<18).length*10;
+   cost+=dots.filter(d=>d.k!==k&&Math.abs(d.p[0]-a-5)<12&&Math.abs(d.p[1]-b+7)<12).length*4;
+   if(cost<score){best=[a,b];score=cost}
+  }
+  placed.push(best);out+='<text x="'+best[0]+'" y="'+best[1]+'" fill="'+col+'" font-size="20">'+k.replace('1','₁')+'</text>';
+ });
+ svg.innerHTML=out;
+}
+function go(t,s=0){location.hash='p'+(t+1)+'-'+s}
+// Introduce all three questions before returning to their proofs.
+const stops = ['home', ...tasks.map((_,i)=>'p'+(i+1)+'-0'),
+ ...tasks.flatMap((item,i)=>item.pages.slice(1).map((_,j)=>'p'+(i+1)+'-'+(j+1))), 'thanks'];
+function activeStop() { return screen==='deck'?'p'+(task+1)+'-'+step:screen; }
+function navigateBy(delta) {
+ const target=stops[stops.indexOf(activeStop())+delta];
+ if(target) location.hash=target;
+}
+function forward(){navigateBy(1)}
+function previous(){navigateBy(-1)}
+function render(){
+ const oldTask=task,oldScreen=screen,m=/^#p([1-3])-(\d+)$/.exec(location.hash);
+ screen=['#thanks','#end'].includes(location.hash)?'thanks':m?'deck':'home';
+ if(screen==='deck'){task=Number(m[1])-1;step=Math.min(Number(m[2]),tasks[task].pages.length-1)}
+ if(screen==='home'||oldTask!==task||oldScreen!==screen||!Number.isFinite(zoom))resetView();
+ for(const id of ['home','deck','thanks'])$(id).hidden=id!==screen;
+ if(screen==='deck'){
+  const item=tasks[task],p=item.pages[step];
+  $('title').textContent=item.title;$('which').textContent='ამოცანა '+(task+1)+' / 3';
+  $('copy').innerHTML='<div class="kicker">'+(step?'დამტკიცება · ნაბიჯი '+step+' / '+(item.pages.length-1):'პირობა')+'</div><h2>'+p[0]+'</h2>'+p.slice(1).map((x,i)=>'<p'+(i===2?' class="formula"':'')+'>'+x+'</p>').join('');
+  $('steps').replaceChildren(...item.pages.map((page,i)=>{const b=document.createElement('button');b.title=page[0];b.setAttribute('aria-label',page[0]);b.setAttribute('aria-current',String(i===step));b.classList.toggle('past',i<step);b.onclick=()=>go(task,i);return b}));
+  $('next').textContent=!step?(task===2?'ამოხსნების დაწყება':'შემდეგი პირობა'):
+   step===item.pages.length-1?(task===2?'ბოლო სლაიდი':'შემდეგი ამოხსნა'):'შემდეგი ნაბიჯი';
+ }
+ $('progress').style.transform='scaleX('+stops.indexOf(activeStop())/(stops.length-1)+')';
+ const chapterChange=oldTask!==task||oldScreen!==screen;
+ if(!reducedMotion.matches) {
+  const parts=screen==='deck'?Array.from($('copy').children):[$(screen)];
+  parts.forEach((el,i)=>{
+   el.getAnimations().forEach(a=>a.cancel());
+   el.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}],
+    {duration:440,delay:45*i,easing:'cubic-bezier(.2,.75,.2,1)',fill:'backwards'});
+  });
+ }
+ animateConstruction(screen==='home'?.5:chapterChange?.28:.10);
+ window.scrollTo(0,0);
+}
+$('choices').innerHTML=tasks.map((t,i)=>'<a class="choice" href="#p'+(i+1)+'-0"><span><small>ამოცანა '+(i+1)+'</small><b aria-hidden="true">'+t.symbol+'</b></span><strong>'+t.title+'</strong></a>').join('');
+$('start').onclick=forward;$('next').onclick=forward;$('back').onclick=previous;$('thanksBack').onclick=previous;$('homeBtn').onclick=()=>location.hash='home';
+$('replay').onclick=()=>animateConstruction();
+reducedMotion.addEventListener('change',()=>{cancelAnimationFrame(frame);phase=1;draw()});
+for (const button of document.querySelectorAll('[data-zoom]')) {
+ button.onclick = () => {
+  cancelAnimationFrame(frame);phase=1;
+  if (button.dataset.zoom === 'reset') resetView();
+  else if (button.dataset.zoom === 'plus') zoom = Math.min(1.8, zoom * 1.15);
+  else zoom = Math.max(.6, zoom / 1.15);
+  draw();
+ };
+}
+for(const id of ['figure','coverFig']){
+ const fig=$(id);let last=null;
+ fig.onpointerdown=e=>{cancelAnimationFrame(frame);phase=1;last=[e.clientX,e.clientY];fig.setPointerCapture(e.pointerId)};
+ fig.onpointermove=e=>{if(!last)return;yaw+=(e.clientX-last[0])*.009;pitch=Math.max(-1.5,Math.min(1.5,pitch+(e.clientY-last[1])*.009));last=[e.clientX,e.clientY];draw()};
+ fig.onlostpointercapture=()=>last=null;
+}
+$('figure').onkeydown=e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();e.stopPropagation();if(e.key==='ArrowLeft')yaw-=.12;if(e.key==='ArrowRight')yaw+=.12;if(e.key==='ArrowUp')pitch=Math.min(1.5,pitch+.12);if(e.key==='ArrowDown')pitch=Math.max(-1.5,pitch-.12);draw()};
+window.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.code==='Space'&&!e.target.closest('button,a')){e.preventDefault();forward();return}if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();forward()}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();previous()}});
+const full=$('fullscreen');if(!document.fullscreenEnabled)full.hidden=true;
+full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{full.textContent='სცადეთ F11'}};
+document.addEventListener('fullscreenchange',()=>full.textContent=document.fullscreenElement?'სრული ეკრანიდან გამოსვლა':'სრული ეკრანი');
+window.addEventListener('hashchange',render);render();
+</script></body></html>
