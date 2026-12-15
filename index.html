@@ -323,13 +323,61 @@ main.portrait{width:820px;height:1600px;background:radial-gradient(ellipse 54% 2
 .portrait #menu>p{display:none}
 .portrait #notes{inset:auto 24px 120px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Only the two optional modes override the original slide styling. */
+:root[data-palette="porcelain"]{
+ --bg:#FAFAFA;--paper:#18243C;--ice:#2056A8;--fire:#087F83;--sun:#A32346;
+ --muted:#49586C;--line:#C9D1DA;--wash:#2056A810;--past:#7D9ABD;
+ --glow:#E3EFEE90;--cover:#D4EAE9AB;--panel:#FAFAFAFC
+}
+:root[data-palette="space"]{
+ color-scheme:dark;--bg:#100E24;--paper:#F3F0FF;--ice:#818CF8;--fire:#E879F9;--sun:#5EEAD4;
+ --muted:#C3BFDD;--line:#484561;--wash:#9894F124;--past:#726E9C;
+ --glow:#292354AD;--cover:#352C72B0;--panel:#17152EFC
+}
+[data-palette] main{background:radial-gradient(ellipse 37% 61% at 73% 48%,var(--glow),transparent 96%),var(--bg)}
+[data-palette] main.art{background:radial-gradient(ellipse 31% 54% at 72% 48%,var(--cover),transparent),var(--bg)}
+[data-palette] main.portrait{background:radial-gradient(ellipse 54% 24% at 50% 68%,var(--glow),transparent),var(--bg)}
+[data-palette] p:not(.goal):not(.eq),[data-palette] ul{color:var(--paper)}
+[data-palette] :is(header,footer,#count,#tools,#jump small,#menu>p){color:var(--muted)}
+[data-palette] :is(#menu,#notes){background:var(--panel)}
+[data-palette] :is(#section span+span,#notes,#jump button,th){border-color:var(--line)}
+[data-palette] #track button:not(.on):not(.done):not(:hover):after{background:var(--line)}
+[data-palette] #track button.done:not(:hover):after{background:var(--past)}
+[data-palette] :is(#tools,#controls,#pager) button:is(:enabled:hover,[aria-pressed=true]){background:var(--wash)}
+[data-palette] :focus-visible{outline-color:var(--ice)}
+#picker{position:relative}
+#controls #colors[aria-expanded=true]{color:var(--ice);background:var(--wash,#254ab412)}
+#palettes{position:absolute;z-index:1;top:calc(100% + 14px);right:-8px;width:436px;
+ padding:10px;border:1px solid var(--line,#c3cee5);border-radius:18px;background:var(--panel,#f8faff);
+ box-shadow:0 17px 58px #09112b26;color:var(--paper)}
+#palettes .paletteTitle{display:flex;align-items:center;justify-content:space-between;font-size:18px;
+ font-weight:540;color:var(--muted);padding:8px 13px 13px}
+#palettes kbd{font:500 16px/1.45 system-ui;border:1px solid var(--line,#c3cee5);border-radius:6px;padding:1px 8px}
+#controls #palettes button{width:100%;height:64px;padding:0 12px;display:flex;
+ align-items:center;gap:15px;text-align:left;color:var(--paper);font-size:20px}
+#controls #palettes button:hover,#controls #palettes button[aria-pressed=true]{background:var(--wash,#254ab412)}
+#palettes .swatch{display:flex;align-items:center;gap:4px;padding:7px 9px;border-radius:10px;
+ box-shadow:inset 0 0 0 1px #8591aa66}
+.swatch i{width:17px;height:17px;border-radius:50%}
+#palettes svg{margin-left:auto;color:var(--ice);width:22px}
+#palettes [aria-pressed=false] svg{visibility:hidden}
+.portrait #palettes{width:504px;right:-136px}
+.portrait #controls #palettes button{font-size:24px;height:80px}
+.portrait #controls{gap:4px}
+.portrait #section{font-size:22px}
 </style></head>
 <body><main id="stage">
 <canvas id="scene" role="img"></canvas>
-<header><button id="section"></button><div id="controls"><button id="recall" hidden></button></div></header>
+<header><button id="section"></button><div id="controls"><button id="recall" hidden></button><div id="picker">
+<button id="colors" aria-label="ფერები" aria-expanded="false" aria-controls="palettes">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.8 3 2.5 6.9 2.5 12S6.8 21 12 21c1.8 0 2.9-1.5 2-3.2-1.1-2 .1-3.4 2.2-3.4H18c2.5 0 3.5-1.7 3.5-4C21.5 6.4 17.2 3 12 3Z"/><g stroke="none"><circle cx="6.8" cy="12.5" r="1.5" fill="var(--ice)"/><circle cx="10.8" cy="8" r="1.5" fill="var(--fire)"/><circle cx="16.7" cy="9.1" r="1.5" fill="var(--sun)"/></g></svg>
+</button>
+<div id="palettes" hidden role="group" aria-label="ფერის არჩევა"><div class="paletteTitle">ფერები <kbd>C</kbd></div></div>
+</div>
+</div></header>
 <div id="copy" aria-live="polite"></div><div id="tools"><button id="focus"></button></div>
 <footer><nav id="track" aria-label="სლაიდები"></nav><button id="hint"></button><div id="pager"><button id="prev" aria-label="უკან"></button><span id="count"></span><button id="next" aria-label="შემდეგი"></button></div></footer>
-<aside id="menu" hidden><h2>სტერეომეტრია</h2><button class="close" aria-label="დახურვა"></button><div id="jump"></div><div id="extras"><button id="firstSlide">თავფურცელი</button><button id="lastSlide">დასასრული</button><a href="./index.html" download="math-presentation.html" id="download">ფაილის ჩამოტვირთვა</a></div><p>← → &nbsp; გადაფურცვლა &emsp; F &nbsp; სრული ეკრანი &emsp; R &nbsp; ანიმაციის გამეორება &emsp; N &nbsp; ჩანაწერები &emsp; P &nbsp; მომხსენებლის ფანჯარა<br>Q &nbsp; პირობა &emsp; D &nbsp; მხოლოდ ნახაზი &emsp; Z &nbsp; საწყისი ხედი &emsp; 1 – 3 &nbsp; პირობები &emsp; Shift + 1 – 3 &nbsp; ამოხსნები &emsp; H &nbsp; მენიუ<br>ნახაზის რეჟიმში მარცხენა ღილაკით დაატრიალეთ ფიგურა, მარჯვენა ღილაკით კი გადაადგილეთ.</p></aside>
+<aside id="menu" hidden><h2>სტერეომეტრია</h2><button class="close" aria-label="დახურვა"></button><div id="jump"></div><div id="extras"><button id="firstSlide">თავფურცელი</button><button id="lastSlide">დასასრული</button><a href="./index.html" download="math-presentation.html" id="download">ფაილის ჩამოტვირთვა</a></div><p>← → &nbsp; გადაფურცვლა &emsp; F &nbsp; სრული ეკრანი &emsp; R &nbsp; ანიმაციის გამეორება &emsp; N &nbsp; ჩანაწერები &emsp; P &nbsp; მომხსენებლის ფანჯარა<br>Q &nbsp; პირობა &emsp; D &nbsp; მხოლოდ ნახაზი &emsp; Z &nbsp; საწყისი ხედი &emsp; 1 – 3 &nbsp; პირობები &emsp; Shift + 1 – 3 &nbsp; ამოხსნები &emsp; H &nbsp; მენიუ &emsp; C &nbsp; ფერები<br>ნახაზის რეჟიმში მარცხენა ღილაკით დაატრიალეთ ფიგურა, მარჯვენა ღილაკით კი გადაადგილეთ.</p></aside>
 <aside id="notes" hidden><h2>მომხსენებლის ჩანაწერი</h2><p></p><button class="close" aria-label="დახურვა"></button></aside>
 <template id="authors"><ul>
     <li>ალექსანდრე ფეიქრიშვილი</li>
@@ -481,7 +529,14 @@ for(const a of 'ABC')three[a+1]=mix(three.O,three[a],k[a]);
 for(const [a,b,x] of ['ABX','BCY','CAZ'])three[x]=mix(three[a],three[b],k[b]*(1-k[a])/(k[b]-k[a]));
 const models=[null,one,two,three];
 const midKeys=['','EFGJKL','MUWXVN'];
-const cyan='#284FD1',coral='#7045A3',gold='#B63450',ivory='#152346',steel='#152346',deep='#284FD1';
+// The original is always first and is used on every fresh load.
+const palettes=Object.freeze([
+ Object.freeze({id:'original',name:'საწყისი',background:'#f1f5fc',ink:'#152346',first:'#284FD1',second:'#7045A3',accent:'#B63450',halo:'#EFF3FA',shade:'#152346'}),
+ Object.freeze({id:'porcelain',name:'ფაიფური და ბორდოსფერი',background:'#FAFAFA',ink:'#18243C',first:'#2056A8',second:'#087F83',accent:'#A32346',halo:'#FAFAFA',shade:'#18243C'}),
+ Object.freeze({id:'space',name:'ღრმა კოსმოსი',background:'#100E24',ink:'#F3F0FF',first:'#818CF8',second:'#E879F9',accent:'#5EEAD4',halo:'#100E24',shade:'#231C49'})
+]);
+let palette=palettes[0],cyan=palette.first,coral=palette.second,gold=palette.accent,ivory=palette.ink,steel=ivory,deep=cyan;
+
 function plane(n,c,r=1){
  n=unit(n);let u=unit(cross(n,Math.abs(n[2])>.9?[0,1,0]:[0,0,1])),v=cross(n,u);
  return [[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>plus(c,plus(times(u,a*r),times(v,b*r))));
@@ -518,7 +573,7 @@ function construct(i,t=1){
    const ghost=[7,8,10,12,13,14].includes(i),flat=[5,6].includes(i);
    if(!flat&&i!==14){
     for(const f of ['ABC','ABD','ACD','BCD'])face(f,f,deep,art?.14:ghost?.025:.106);
-    for(let [a,b] of edges)link('edge'+a+b,a,b,art?'#152346':steel,art?2.8:2.1,art?.88:ghost?.4:.76);
+    for(let [a,b] of edges)link('edge'+a+b,a,b,art?ivory:steel,art?2.8:2.1,art?.88:ghost?.4:.76);
     if(![7,12,13,14].includes(i))for(const a of 'ABCD')pin(a,ivory,art?8:5.4);
    }
  }
@@ -588,8 +643,8 @@ function construct(i,t=1){
      }
      for(let p of [a,b,c])pin(p,col,6);
    }
-   if(i===15)face('aux1',['O','A','B1'],'#7045A3',.17);
-   if(i===16)face('aux2',['O','B1','C'],'#7045A3',.19);
+   if(i===15)face('aux1',['O','A','B1'],coral,.17);
+   if(i===16)face('aux2',['O','B1','C'],coral,.19);
    if(i===3||i>=15)pin('X',gold,9,.21);
    if(i===3||i>=16)pin('Y',gold,9,.3);
    if(late){
@@ -621,17 +676,17 @@ function path(ps,stroke,w=1,fill=null,dashed=false,loop=false){
 }
 function globe(p,r,col,opacity,art){
  const [x,y]=p;ctx.save();ctx.globalAlpha*=opacity;
- circle(x,y,r*1.41,rad(x,y,r*1.41,[[0,'#284FD100'],[.64,'#284FD103'],[.704,'#284FD120'],[.765,'#284FD10b'],[1,'#284FD100']]));
- circle(x,y,r,rad(x,y,r,[[0,'#ffffff20'],[.64,'#284FD10a'],[.86,'#284FD118'],[.96,'#284FD130'],[.994,'#284FD15a'],[1,'#ffffffba']]),color(col,.87),1.8);
+ circle(x,y,r*1.41,rad(x,y,r*1.41,[[0,cyan+'00'],[.64,cyan+'03'],[.704,cyan+'20'],[.765,cyan+'0b'],[1,cyan+'00']]));
+ circle(x,y,r,rad(x,y,r,[[0,'#ffffff20'],[.64,cyan+'0a'],[.86,cyan+'18'],[.96,cyan+'30'],[.994,cyan+'5a'],[1,'#ffffffba']]),color(col,.87),1.8);
  ctx.save();ctx.clip();
- circle(x-r*.48,y-r*.79,r*.75,rad(x-r*.48,y-r*.79,r*.75,[[0,'#ffffffeb'],[.35,'#ffffff60'],[1,'#ffffff00']]));
- circle(x+r*.62,y+r*.77,r*.63,rad(x+r*.62,y+r*.77,r*.63,[[0,'#7045A341'],[1,'#7045A300']]));ctx.restore();
+ circle(x-r*.48,y-r*.79,r*.75,rad(x-r*.48,y-r*.79,r*.75,[[0,palette.id==='space'?'#FFFFFF7A':'#ffffffeb'],[.35,palette.id==='space'?'#FFFFFF30':'#ffffff60'],[1,'#ffffff00']]));
+ circle(x+r*.62,y+r*.77,r*.63,rad(x+r*.62,y+r*.77,r*.63,[[0,coral+'41'],[1,coral+'00']]));ctx.restore();
  const u=[cos(ang),sin(ang),0],v=[-sin(ang)*sin(elev),cos(ang)*sin(elev),cos(elev)];
  function ring(lng,lat){let v1=[cos(lng)*cos(lat),sin(lng)*cos(lat),sin(lat)];return [x+dot(v1,u)*r,y-dot(v1,v)*r]}
  for(let j=0;j<12;j++){let ps=[];for(let k=0;k<=96;k++)ps.push(ring(j*PI/12,k*tau/96));path(ps,color(col,art?.215:.14),.95)}
  for(let j=-7;j<=7;j++){let ps=[];for(let k=0;k<=96;k++)ps.push(ring(k*tau/96,j*PI/16));path(ps,color(col,art?.26:.16),j===0?1.6:.95)}
  if(art){
-  ctx.fillStyle='#284FD186';ctx.beginPath();
+  ctx.fillStyle=cyan+'86';ctx.beginPath();
   for(let j=-14;j<=14;j++){let lat=j*PI/30,n=Math.floor(84*cos(lat));for(let k=0;k<n;k++){let [a,b]=ring(k*tau/n,lat);ctx.moveTo(a+.85,b);ctx.arc(a,b,.85,0,tau)}}ctx.fill()
  }
  ctx.restore()
@@ -639,7 +694,7 @@ function globe(p,r,col,opacity,art){
 function point([x,y],c,r){
  if(r<=.1)return;
  circle(x,y,r*3.9,rad(x,y,r*3.9,[[0,color(c,.65)],[.22,color(c,.28)],[1,color(c,0)]]));
- circle(x,y,r,rad(x-r*.27,y-r*.39,r*1.45,[[0,'#ffffff'],[.25,tint(c,'#ffffff',.5)],[.57,c],[.89,tint(c,'#152346',.55)],[1,c]]),'#15234677',1.2)
+ circle(x,y,r,rad(x-r*.27,y-r*.39,r*1.45,[[0,'#ffffff'],[.25,tint(c,'#ffffff',.5)],[.57,c],[.89,tint(c,palette.shade,.55)],[1,c]]),palette.shade+'77',1.2)
 }
 function polygon(ps,c,a,grid){
  const [x,y]=ps[0],[X,Y]=ps[2];
@@ -678,7 +733,7 @@ function labels(pins,segs,originX,originY){
     X=lerp(x+prev[0],X,easeIn);Y=lerp(y+prev[1],Y,easeIn)
   }
   offsets.set(label,[X-x,Y-y]);
-  used.push([X,Y]);ctx.globalAlpha=opacity;ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='italic '+fs+'px Georgia,serif';ctx.lineWidth=6;ctx.strokeStyle='#EFF3FAed';ctx.fillStyle=c;
+  used.push([X,Y]);ctx.globalAlpha=opacity;ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='italic '+fs+'px Georgia,serif';ctx.lineWidth=6;ctx.strokeStyle=palette.halo+'ed';ctx.fillStyle=c;
   const paint=(str,x,y)=>{ctx.strokeText(str,x,y);ctx.fillText(str,x,y)};
   if(label.endsWith('1')){
     paint(label[0],X-5,Y);ctx.font='bold '+Math.round(fs*.65)+'px Georgia,serif';ctx.lineWidth=4;
@@ -902,6 +957,9 @@ function updateNotes(){
  $('notes').querySelector('p').textContent=pages[idx].note;
  if(presenter&&!presenter.closed){
   const b=presenter.document.body;
+  b.style.setProperty('--surface',palette.halo);
+  b.style.setProperty('--ink',palette.ink);
+  b.style.setProperty('--accent',palette.first);
   b.innerHTML='<small>'+num(idx+1)+' / '+n+'</small><h1>'+pages[idx].title+'</h1><p>'+pages[idx].note+'</p><hr><small>შემდეგი სლაიდი</small><h2>'+(pages[idx+1]?.title||'დასასრული')+'</h2><button>←</button> <button>→</button>';
   b.querySelectorAll('button').forEach((x,j)=>x.onclick=()=>step(j*2-1))
  }
@@ -909,7 +967,7 @@ function updateNotes(){
 function present(){
  presenter=window.open('','geom_presenter','width=730,height=570');
  if(!presenter){$('notes').hidden=false;return}
- presenter.document.head.innerHTML='<title>სტერეომეტრია</title><style>body{font:24px/1.6 system-ui;padding:4%;background:#EFF3FA;color:#152346}h1,h2{font-size:30px}small{color:#284FD1}button{background:none;border:1px solid #8496ba;font-size:25px;color:#284FD1;padding:4px 20px}hr{border:1px solid #b6c5e2}</style>';
+ presenter.document.head.innerHTML='<title>სტერეომეტრია</title><style>body{font:24px/1.6 system-ui;padding:4%;background:var(--surface);color:var(--ink)}h1,h2{font-size:30px}small{color:var(--accent)}button{background:none;border:1px solid #8496ba;font-size:25px;color:var(--accent);padding:4px 20px}hr{border:1px solid #b6c5e2}</style>';
  presenter.onkeydown=key;updateNotes()
 }
 function content(i){
@@ -961,7 +1019,7 @@ function animate(ms){
 }
 function go(i,replay=false,boot=false){
  if(i<0||i>=n||!Number.isInteger(i))return;
- $('menu').hidden=$('notes').hidden=true;
+ closePicker();$('menu').hidden=$('notes').hidden=true;
  recalling=false;selection=0;
  if(i!==idx||replay)returnPan=[panX,panY];
  if(focusMode&&(!replay||portrait))focusDiagram(false);
@@ -978,12 +1036,68 @@ function stop(){returnPan=null;seq++;cancelAnimationFrame(frame);manual=true;amo
 function reset(){returnPan=[panX,panY];old=idx;initial=[ang,elev,mag];manual=false;animate(690)}
 function zoom(d){stop();mag=Math.min(1.65,Math.max(.58,mag*d));draw()}
 function full(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{})}
-function menu(){let m=$('menu');m.hidden=!m.hidden;$('notes').hidden=true}
+const picker=$('picker'),colorBtn=$('colors'),colorList=$('palettes');
+function closePicker(refocus=false){
+ colorList.hidden=true;colorBtn.setAttribute('aria-expanded','false');
+ if(refocus)colorBtn.focus({preventScroll:true})
+}
+function markColor(){
+ colorOptions.forEach((button,i)=>button.setAttribute('aria-pressed',String(palettes[i]===palette)));
+ colorBtn.title='ფერები (C) · '+palette.name
+}
+function usePalette(index){
+ const next=palettes[index];
+ if(!next||next===palette)return;
+ palette=next;
+ if(index===0)document.documentElement.removeAttribute('data-palette');
+ else document.documentElement.setAttribute('data-palette',palette.id);
+ cyan=palette.first;coral=palette.second;gold=palette.accent;
+ ivory=steel=palette.ink;deep=cyan;
+ // Only the scene colors change. Camera, zoom, selection and pan stay where they are.
+ modelsS=pages.map((_,i)=>construct(i));
+ markColor();draw();updateNotes()
+}
+const colorOptions=palettes.map((p,i)=>{
+ const el=document.createElement('button');
+ el.innerHTML='<span aria-hidden="true" class="swatch" style="background:'+p.background+'">'+
+ [p.first,p.second,p.accent].map(c=>'<i style="background:'+c+'"></i>').join('')+'</span>'+
+ p.name+'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>';
+ el.onclick=e=>{usePalette(i);closePicker(e.detail===0)};
+ colorList.append(el);return el
+});
+markColor();
+colorBtn.onclick=()=>{
+ if(!colorList.hidden){closePicker();return}
+ colorList.hidden=false;colorBtn.setAttribute('aria-expanded','true');
+ colorOptions[palettes.indexOf(palette)].focus({preventScroll:true})
+};
+window.addEventListener('pointerdown',e=>{
+ if(!colorList.hidden&&!picker.contains(e.target))closePicker()
+},true);
+picker.onfocusout=e=>{if(e.relatedTarget&&!picker.contains(e.relatedTarget))closePicker()};
+function menu(){closePicker();let m=$('menu');m.hidden=!m.hidden;$('notes').hidden=true}
 function key(e){
  if(e.altKey||e.ctrlKey||e.metaKey)return;
  let k=e.key.toLowerCase();
  if(e.code?.startsWith('Key'))k=e.code.slice(3).toLowerCase();
  if(e.code?.startsWith('Digit'))k=e.code.slice(5);
+ if(k==='c'){
+  e.preventDefault();
+  if(!e.repeat){closePicker();usePalette((palettes.indexOf(palette)+1)%palettes.length)}
+  return
+ }
+ if(!colorList.hidden){
+  if(k==='escape'){e.preventDefault();closePicker(true);return}
+  if(['arrowleft','arrowright','arrowup','arrowdown','home','end'].includes(k)){
+   e.preventDefault();
+   const i=colorOptions.indexOf(e.target),m=colorOptions.length;
+   const delta=['arrowleft','arrowup'].includes(k)?-1:1;
+   colorOptions[k==='home'?0:k==='end'?m-1:(i+delta+m)%m].focus({preventScroll:true});
+   return
+  }
+  if(k==='enter'||k===' '||k==='tab')return;
+  closePicker()
+ }
  if(k==='escape'){
   if(!$('menu').hidden||!$('notes').hidden)$('menu').hidden=$('notes').hidden=true;
   else if(focusMode)focusDiagram(false);else if(recalling)recall();return
