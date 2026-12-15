@@ -324,10 +324,10 @@ main.portrait{width:820px;height:1600px;background:radial-gradient(ellipse 54% 2
 .portrait #notes{inset:auto 24px 120px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* Only the two optional modes override the original slide styling. */
-:root[data-palette="porcelain"]{
- --bg:#FAFAFA;--paper:#18243C;--ice:#2056A8;--fire:#087F83;--sun:#A32346;
- --muted:#49586C;--line:#C9D1DA;--wash:#2056A810;--past:#7D9ABD;
- --glow:#E3EFEE90;--cover:#D4EAE9AB;--panel:#FAFAFAFC
+:root[data-palette="lavender"]{
+ --bg:#F3F0FC;--paper:#211B42;--ice:#5946C6;--fire:#007D91;--sun:#C02665;
+ --muted:#544D72;--line:#CEC8E4;--wash:#5946C610;--past:#998CCD;
+ --glow:#E5DFF990;--cover:#DCD3F7AB;--panel:#F3F0FCFC
 }
 :root[data-palette="space"]{
  color-scheme:dark;--bg:#100E24;--paper:#F3F0FF;--ice:#818CF8;--fire:#E879F9;--sun:#5EEAD4;
@@ -532,7 +532,7 @@ const midKeys=['','EFGJKL','MUWXVN'];
 // The original is always first and is used on every fresh load.
 const palettes=Object.freeze([
  Object.freeze({id:'original',name:'საწყისი',background:'#f1f5fc',ink:'#152346',first:'#284FD1',second:'#7045A3',accent:'#B63450',halo:'#EFF3FA',shade:'#152346'}),
- Object.freeze({id:'porcelain',name:'ფაიფური და ბორდოსფერი',background:'#FAFAFA',ink:'#18243C',first:'#2056A8',second:'#087F83',accent:'#A32346',halo:'#FAFAFA',shade:'#18243C'}),
+ Object.freeze({id:'lavender',name:'ლავანდისფერი',background:'#F3F0FC',ink:'#211B42',first:'#5946C6',second:'#007D91',accent:'#C02665',halo:'#F3F0FC',shade:'#211B42'}),
  Object.freeze({id:'space',name:'ღრმა კოსმოსი',background:'#100E24',ink:'#F3F0FF',first:'#818CF8',second:'#E879F9',accent:'#5EEAD4',halo:'#100E24',shade:'#231C49'})
 ]);
 let palette=palettes[0],cyan=palette.first,coral=palette.second,gold=palette.accent,ivory=palette.ink,steel=ivory,deep=cyan;
