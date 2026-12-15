@@ -689,14 +689,36 @@ function labels(pins,segs){
 let ang=0,elev=0,mag=1,idx=0,old=-1,amount=1,initial=[0,0,1],manual=false;
 let selection=0;let modelsS=pages.map((_,i)=>construct(i));
 function basis(a,b){return [[cos(a),sin(a),0],[sin(a)*sin(b),-cos(a)*sin(b),-cos(b)],[sin(a)*cos(b),-cos(a)*cos(b),sin(b)]]}
+// Fit each model once in world coordinates so rotation never changes its scale or pivot.
+const focusFrames=modelsS.map(scene=>{
+ const bounds=Array.from(scene.values()).flatMap(o=>o.ps.map(p=>({p,r:o.type==='ball'?o.w:0})));
+ let pivot=center(bounds.map(b=>b.p)),radius=Infinity,best;
+ // Refine the enclosing sphere toward the most distant surface point.
+ for(let step=0;step<96;step++){
+   let far=-1,target;
+   for(const {p,r} of bounds){
+     const d=norm(minus(p,pivot))+r;
+     if(d>far){far=d;target=p}
+   }
+   if(far<radius){radius=far;best=pivot}
+   const dist=norm(minus(target,pivot));
+   if(dist<1e-9)break;
+   pivot=mix(pivot,target,Math.min(1,far/(dist*(step+2))))
+ }
+ return {pivot:best,scale:Math.min(560,307.5/radius)}
+});
 function camera(i,a,b){
  const mat=basis(a,b),s=modelsS[i],art=i===0||i===20;
+ const {pivot,scale}=focusFrames[i];
+ const fixed=[dot(mat[0],pivot),dot(mat[1],pivot),scale];
+ if(focusProgress===1)return fixed;
  let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;
  for(let o of s.values())for(let p of o.ps){
    let x=dot(mat[0],p),y=dot(mat[1],p),r=o.type==='ball'?o.w:0;
    x0=Math.min(x0,x-r);x1=Math.max(x1,x+r);y0=Math.min(y0,y-r);y1=Math.max(y1,y+r)
  }
- return [(x0+x1)/2,(y0+y1)/2,Math.min(lerp(art?674:615,portrait?695:1320,focusProgress)/(x1-x0),lerp(art?620:553,615,focusProgress)/(y1-y0),lerp(360,560,focusProgress))]
+ const normal=[(x0+x1)/2,(y0+y1)/2,Math.min((art?674:615)/(x1-x0),(art?620:553)/(y1-y0),360)];
+ return focusProgress===0?normal:mix(normal,fixed,focusProgress)
 }
 function draw(){
  const t=amount,i=idx,page=pages[i],art=i===0||i===20,other=old<0||page.q!==pages[old].q;
