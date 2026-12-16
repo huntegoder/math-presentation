@@ -323,7 +323,7 @@ main.portrait{width:820px;height:1600px;background:radial-gradient(ellipse 54% 2
 .portrait #menu>p{display:none}
 .portrait #notes{inset:auto 24px 120px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-/* Only the two optional modes override the original slide styling. */
+/* Only the optional modes override the original slide styling. */
 :root[data-palette="sage"]{
  --bg:#EFF6EF;--paper:#19332B;--ice:#087F5B;--fire:#3755A5;--sun:#BD452D;
  --muted:#445E54;--line:#BBD4C6;--wash:#087F5B10;--past:#82B5A1;
@@ -333,6 +333,11 @@ main.portrait{width:820px;height:1600px;background:radial-gradient(ellipse 54% 2
  color-scheme:dark;--bg:#100E24;--paper:#F3F0FF;--ice:#818CF8;--fire:#E879F9;--sun:#5EEAD4;
  --muted:#C3BFDD;--line:#484561;--wash:#9894F124;--past:#726E9C;
  --glow:#292354AD;--cover:#352C72B0;--panel:#17152EFC
+}
+:root[data-palette="dih"]{
+ color-scheme:dark;--bg:#0B1120;--paper:#F1F5F9;--ice:#22D3EE;--fire:#A78BFA;--sun:#FBBF24;
+ --muted:#B3C3D7;--line:#354964;--wash:#22D3EE1A;--past:#3F889B;
+ --glow:#10374E99;--cover:#11435C99;--panel:#0F1B2DFC
 }
 [data-palette] main{background:radial-gradient(ellipse 37% 61% at 73% 48%,var(--glow),transparent 96%),var(--bg)}
 [data-palette] main.art{background:radial-gradient(ellipse 31% 54% at 72% 48%,var(--cover),transparent),var(--bg)}
@@ -533,7 +538,8 @@ const midKeys=['','EFGJKL','MUWXVN'];
 const palettes=Object.freeze([
  Object.freeze({id:'original',name:'საწყისი',background:'#f1f5fc',ink:'#152346',first:'#284FD1',second:'#7045A3',accent:'#B63450',halo:'#EFF3FA',shade:'#152346'}),
  Object.freeze({id:'sage',name:'სალბისფერი',background:'#EFF6EF',ink:'#19332B',first:'#087F5B',second:'#3755A5',accent:'#BD452D',halo:'#EFF6EF',shade:'#19332B'}),
- Object.freeze({id:'space',name:'ღრმა კოსმოსი',background:'#100E24',ink:'#F3F0FF',first:'#818CF8',second:'#E879F9',accent:'#5EEAD4',halo:'#100E24',shade:'#231C49'})
+ Object.freeze({id:'space',name:'ღრმა კოსმოსი',background:'#100E24',ink:'#F3F0FF',first:'#818CF8',second:'#E879F9',accent:'#5EEAD4',halo:'#100E24',shade:'#231C49',dark:true}),
+ Object.freeze({id:'dih',name:'dih',background:'#0B1120',ink:'#F1F5F9',first:'#22D3EE',second:'#A78BFA',accent:'#FBBF24',halo:'#0B1120',shade:'#10243A',dark:true})
 ]);
 let palette=palettes[0],cyan=palette.first,coral=palette.second,gold=palette.accent,ivory=palette.ink,steel=ivory,deep=cyan;
 
@@ -679,7 +685,7 @@ function globe(p,r,col,opacity,art){
  circle(x,y,r*1.41,rad(x,y,r*1.41,[[0,cyan+'00'],[.64,cyan+'03'],[.704,cyan+'20'],[.765,cyan+'0b'],[1,cyan+'00']]));
  circle(x,y,r,rad(x,y,r,[[0,'#ffffff20'],[.64,cyan+'0a'],[.86,cyan+'18'],[.96,cyan+'30'],[.994,cyan+'5a'],[1,'#ffffffba']]),color(col,.87),1.8);
  ctx.save();ctx.clip();
- circle(x-r*.48,y-r*.79,r*.75,rad(x-r*.48,y-r*.79,r*.75,[[0,palette.id==='space'?'#FFFFFF7A':'#ffffffeb'],[.35,palette.id==='space'?'#FFFFFF30':'#ffffff60'],[1,'#ffffff00']]));
+ circle(x-r*.48,y-r*.79,r*.75,rad(x-r*.48,y-r*.79,r*.75,[[0,palette.dark?'#FFFFFF7A':'#ffffffeb'],[.35,palette.dark?'#FFFFFF30':'#ffffff60'],[1,'#ffffff00']]));
  circle(x+r*.62,y+r*.77,r*.63,rad(x+r*.62,y+r*.77,r*.63,[[0,coral+'41'],[1,coral+'00']]));ctx.restore();
  const u=[cos(ang),sin(ang),0],v=[-sin(ang)*sin(elev),cos(ang)*sin(elev),cos(elev)];
  function ring(lng,lat){let v1=[cos(lng)*cos(lat),sin(lng)*cos(lat),sin(lat)];return [x+dot(v1,u)*r,y-dot(v1,v)*r]}
